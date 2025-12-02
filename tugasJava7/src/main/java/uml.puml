@@ -1,0 +1,47 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' ===========================
+'   CLASS DEFINITIONS
+' ===========================
+
+class Student {
+    - npm : String
+    - name : String
+    - gpa : double
+    --
+    + Student(npm : String, name : String, gpa : double)
+    + toString() : String
+}
+
+class InvalidInputException {
+}
+InvalidInputException -|> RuntimeException
+
+class TooManyInvalidAttemptsException {
+}
+TooManyInvalidAttemptsException -|> Exception
+
+class StudentInputHandler {
+    - MAX_ATTEMPTS : int
+    --
+    + readStudent(scanner : Scanner) : Student
+    + validateNpm(npm : String) : void
+    + validateName(name : String) : void
+    + parseAndValidateGpa(input : String) : double
+}
+
+class Main {
+    + main(args : String[]) : void
+}
+
+' ===========================
+'   RELATIONSHIPS
+' ===========================
+
+StudentInputHandler --> Student : creates
+StudentInputHandler --> InvalidInputException : throws
+StudentInputHandler --> TooManyInvalidAttemptsException : throws
+Main --> StudentInputHandler : uses
+
+@enduml

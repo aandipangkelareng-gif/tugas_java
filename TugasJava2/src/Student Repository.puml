@@ -1,0 +1,25 @@
+@startuml
+
+class Student {
+    - npm : String
+    - name : String
+    - gpa : double
+
+    + Student(npm : String, name : String, gpa : double)
+    + getNpm() : String
+    + getName() : String
+    + getGpa() : double
+}
+
+class StudentRepository {
+    - students : Map<String, Student>
+
+    + add(student : Student) : void
+    + remove(npm : String) : void
+    + findByNpm(npm : String) : Student
+    + getStudentsByGpa(minGpa : double) : List<Student>
+}
+
+StudentRepository "1" o-- "*" Student
+
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+
+title Sistem Dokumen dan Printer
+
+'============================
+' ABSTRACT CLASS DOCUMENT
+'============================
+abstract class Document {
+    - title : String
+    - pages : int
+    --
+    + Document(title : String, pages : int)
+    + getTitle() : String
+    + getPages() : int
+    {abstract} print() : void
+}
+
+'============================
+' PDF DOCUMENT
+'============================
+class PdfDocument {
+    + PdfDocument(title : String, pages : int)
+    + print() : void
+}
+
+'============================
+' WORD DOCUMENT
+'============================
+class WordDocument {
+    + WordDocument(title : String, pages : int)
+    + print() : void
+}
+
+'============================
+' PRINTER
+'============================
+class Printer {
+    + printAll(docs : List<Document>) : void
+}
+
+'============================
+' MAIN
+'============================
+class Main {
+    + main(args : String[]) : void
+}
+
+'============================
+' RELATIONSHIP
+'============================
+Document <|-- PdfDocument
+Document <|-- WordDocument
+Printer --> Document : uses
+Main --> Printer : uses
+Main --> Document : creates
+
+@enduml

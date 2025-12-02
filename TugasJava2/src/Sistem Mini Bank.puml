@@ -1,0 +1,24 @@
+@startuml
+
+class BankAccount {
+    - accountNumber : String
+    - ownerName : String
+    - balance : double
+
+    + BankAccount(accountNumber : String, ownerName : String, initialBalance : double)
+    + getBalance() : double
+    + deposit(amount : double) : void
+    + withdraw(amount : double) : void
+}
+
+class Bank {
+    - accounts : Map<String, BankAccount>
+
+    + createAccount(accountNumber : String, ownerName : String, initialBalance : double) : void
+    + findAccount(accountNumber : String) : BankAccount
+    + transfer(fromAcc : String, toAcc : String, amount : double) : void
+}
+
+Bank "1" o-- "*" BankAccount : manages >
+
+@enduml

@@ -1,0 +1,70 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' ========================
+'        CLASS DEFINITIONS
+' ========================
+
+class Student {
+    - npm : String
+    - name : String
+    - gpa : double
+    --
+    + Student(npm : String, name : String, gpa : double)
+    + getNpm() : String
+    + getName() : String
+    + setName(name : String) : void
+    + getGpa() : double
+    + setGpa(gpa : double) : void
+    + toString() : String
+}
+
+class StudentRepository {
+    - students : List<Student>
+    --
+    + add(s : Student) : void
+    + findByNpm(npm : String) : Student
+    + findByName(partial : String) : List<Student>
+    + update(npm : String, newData : Student) : boolean
+    + remove(npm : String) : boolean
+    + getAll() : List<Student>
+    + saveToCsv(path : String) : void
+    + loadFromCsv(path : String) : void
+}
+
+class StudentService {
+    - repo : StudentRepository
+    --
+    + createStudent(npm : String, name : String, gpa : double) : void
+    + getAllSortedByNpm() : List<Student>
+    + searchByName(partial : String) : List<Student>
+    + findByNpm(npm : String) : Student
+    + updateStudent(npm : String, name : String, gpa : double) : boolean
+    + deleteStudent(npm : String) : boolean
+    + getPage(page : int, size : int) : List<Student>
+}
+
+class StudentController {
+    - service : StudentService
+    - repo : StudentRepository
+    - scanner : Scanner
+    --
+    + start() : void
+}
+
+class Main {
+    + main(args : String[]) : void
+}
+
+' ========================
+'        RELATIONS
+' ========================
+
+StudentService --> StudentRepository : uses
+StudentService --> Student : creates/updates
+StudentRepository --> Student : stores
+StudentController --> StudentService : uses
+StudentController --> StudentRepository : uses
+Main --> StudentController : runs
+
+@enduml

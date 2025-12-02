@@ -1,0 +1,59 @@
+@startuml
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+' ==============================
+'          CLASS Product
+' ==============================
+class Product {
+    - id: String
+    - name: String
+    - price: double
+    + Product(id: String, name: String, price: double)
+    + getId(): String
+    + getName(): String
+    + getPrice(): double
+    + setName(name: String): void
+    + setPrice(price: double): void
+    + toString(): String
+}
+
+' ==============================
+'      CLASS ProductCatalog
+' ==============================
+class ProductCatalog {
+    - catalog: Map<String, Product>
+    + addProduct(id: String, name: String, price: double): void
+    + updateProduct(id: String, name: String, price: double): void
+    + removeProduct(id: String): void
+    + getProduct(id: String): void
+    + listProducts(): void
+    + runMenu(sc: Scanner): void
+}
+
+ProductCatalog --> Product : uses
+
+
+' ==============================
+'     CLASS EmailDeduplicator
+' ==============================
+class EmailDeduplicator {
+    + run(sc: Scanner): void
+}
+
+EmailDeduplicator "1" ..> "1" TreeSet : uses
+EmailDeduplicator ..> FileWriter
+EmailDeduplicator ..> Scanner
+
+
+' ==============================
+'           CLASS Main
+' ==============================
+class Main {
+    + main(args: String[]): void
+}
+
+Main --> EmailDeduplicator : calls
+Main --> ProductCatalog : calls
+
+@enduml

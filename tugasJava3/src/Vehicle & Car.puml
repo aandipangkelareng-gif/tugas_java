@@ -1,0 +1,21 @@
+@startuml
+
+class Vehicle {
+  - brand : String
+  - model : String
+  - year : int
+  --
+  + Vehicle(brand:String, model:String, year:int)
+  + getInfo() : String
+}
+
+class Car {
+  - doors : int
+  --
+  + Car(brand:String, model:String, year:int, doors:int)
+  + getInfo() : String
+}
+
+Vehicle <|-- Car
+
+@enduml

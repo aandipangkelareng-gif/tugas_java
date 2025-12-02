@@ -1,0 +1,26 @@
+@startuml
+
+abstract class Employee {
+  - name : String
+  --
+  + Employee(name:String)
+  + getName() : String
+  + calculateBonus() : double
+}
+
+class Manager {
+  --
+  + Manager(name:String)
+  + calculateBonus() : double
+}
+
+class Staff {
+  --
+  + Staff(name:String)
+  + calculateBonus() : double
+}
+
+Employee <|-- Manager
+Employee <|-- Staff
+
+@enduml
