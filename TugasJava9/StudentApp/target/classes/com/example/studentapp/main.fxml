@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.studentapp.controller.MainController"
+      spacing="10"
+      style="-fx-padding: 10;">
+
+
+    <children>
+        <TextField fx:id="searchField" promptText="Cari nama..."/>
+        <GridPane hgap="10" vgap="8">
+            <Label text="NPM:" GridPane.rowIndex="0"/>
+            <TextField fx:id="npmField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Name:" GridPane.rowIndex="1"/>
+            <TextField fx:id="nameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="GPA:" GridPane.rowIndex="2"/>
+            <TextField fx:id="gpaField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Button text="Simpan" onAction="#onAddClicked"
+                    GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+        <TableView fx:id="tableView" prefHeight="300">
+            <columns>
+                <TableColumn fx:id="colNpm" text="NPM" prefWidth="120"/>
+                <TableColumn fx:id="colName" text="Name" prefWidth="200"/>
+                <TableColumn fx:id="colGpa" text="GPA" prefWidth="80"/>
+                <TableColumn fx:id="colEdit" text="Edit" prefWidth="80"/>
+                <TableColumn fx:id="colDelete" text="Delete" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </children>
+</VBox>
+
