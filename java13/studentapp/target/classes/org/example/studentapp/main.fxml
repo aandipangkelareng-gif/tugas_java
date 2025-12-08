@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.studentapp.controller.MainController"
+      alignment="TOP_CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <TextField fx:id="npmField" promptText="NPM"/>
+    <TextField fx:id="nameField" promptText="Nama"/>
+    <TextField fx:id="gpaField" promptText="GPA"/>
+    <TextField fx:id="extraField" promptText="Extra (Home University / Scholarship %)"/>
+
+    <ComboBox fx:id="typeCombo"/>
+
+    <Button text="Add Student" onAction="#onAddClicked"/>
+
+    <!-- TABEL DENGAN KOLUM LENGKAP -->
+    <TableView fx:id="table" prefHeight="300" prefWidth="600">
+
+        <columns>
+            <TableColumn fx:id="colNpm" text="NPM" prefWidth="100"/>
+            <TableColumn fx:id="colName" text="Name" prefWidth="150"/>
+            <TableColumn fx:id="colGpa" text="GPA" prefWidth="80"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="120"/>
+            <TableColumn fx:id="colExtra" text="Extra" prefWidth="150"/>
+        </columns>
+
+    </TableView>
+
+</VBox>

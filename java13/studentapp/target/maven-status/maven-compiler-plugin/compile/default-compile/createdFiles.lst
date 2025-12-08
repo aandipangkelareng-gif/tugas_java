@@ -1,0 +1,12 @@
+org\example\studentapp\service\StudentService.class
+org\example\studentapp\MainApp.class
+org\example\studentapp\model\Student.class
+org\example\studentapp\controller\MainController.class
+org\example\studentapp\factory\StudentFactory.class
+org\example\studentapp\model\ScholarshipStudent.class
+org\example\studentapp\model\ExchangeStudent.class
+org\example\studentapp\factory\StudentFactory$Type.class
+org\example\studentapp\model\RegularStudent.class
+module-info.class
+org\example\studentapp\repository\StudentRepository.class
+org\example\studentapp\factory\StudentFactory$1.class
